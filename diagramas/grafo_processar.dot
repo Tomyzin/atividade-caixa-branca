@@ -1,0 +1,42 @@
+// Grafo de fluxo de controle — processar(...) — código ORIGINAL (linhas 25–45)
+// N = 13, E = 19 (17 normais + 2 excepcionais), P = 1  =>  V(G) = 19 - 13 + 2 = 8
+digraph processar {
+  graph [fontname="Helvetica", fontsize=12, rankdir=TB, nodesep=0.55, ranksep=0.42, bgcolor="white",
+         label="processar(...)  —  N = 13  |  E = 19 (17 normais + 2 excepcionais)  |  P = 1  |  V(G) = 19 − 13 + 2 = 8\nArestas tracejadas vermelhas = desvio para o catch (RuntimeException / NullPointerException)", labelloc=t];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#3B5B92"];
+  edge  [fontname="Helvetica", fontsize=9, color="#333333"];
+
+  P1  [label="1\nENTRADA\nl.26 subtotal = 0 · l.27 try · l.28 i = 0", fillcolor="#D7F0DD", color="#2E7D32"];
+  P2  [label="2\nl.28  i < precos.length ?", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+  P3  [label="3\nl.29  precos[i] >= 0 ?", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+  P4  [label="4\nl.30  subtotal += precos[i]"];
+  P5  [label="5\nl.28  i++"];
+  P6  [label="6\nl.33  vip ?", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+  P7  [label="7\nl.33  subtotal > 100 ?", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+  P8  [label="8\nl.34  subtotal = subtotal * 0.90"];
+  P9  [label="9\nl.36  total = subtotal +\ncalcularAcrescimo(pagamento, subtotal, parcelas)", shape=box, style="rounded,filled,bold", fillcolor="#FFF4D6", color="#B7791F"];
+  P10 [label="10\nl.37  total >= 0 ?", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+  P11 [label="11\nl.38  ultimoTotal = total\nl.39  aprovado = true"];
+  P12 [label="12\nl.41–42  catch (RuntimeException e)\n{ vazio }", fillcolor="#FDECEA", color="#C62828"];
+  P13 [label="13\nSAÍDA\nl.44  return aprovado", fillcolor="#FCE4E4", color="#C62828"];
+
+  P1 -> P2   [label=" e1"];
+  P2 -> P3   [label=" e2: V"];
+  P2 -> P6   [label=" e3: F (fim do laço)"];
+  P2 -> P12  [label=" e4: NPE\n(precos == null)", style=dashed, color="#C62828", fontcolor="#C62828"];
+  P3 -> P4   [label=" e5: V"];
+  P3 -> P5   [label=" e6: F"];
+  P4 -> P5   [label=" e7"];
+  P2 -> P5   [label=" e8: volta do laço\n (5 → 2)", dir=back, color="#1565C0", fontcolor="#1565C0"];
+  P6 -> P7   [label=" e9: V"];
+  P6 -> P9   [label=" e10: F"];
+  P7 -> P8   [label=" e11: V"];
+  P7 -> P9   [label=" e12: F"];
+  P8 -> P9   [label=" e13"];
+  P9 -> P10  [label=" e14: sem exceção"];
+  P9 -> P12  [label=" e15: NPE\n(pagamento == null)", style=dashed, color="#C62828", fontcolor="#C62828"];
+  P10 -> P11 [label=" e16: V"];
+  P10 -> P13 [label=" e17: F (inviável)", style=dotted];
+  P11 -> P13 [label=" e18"];
+  P12 -> P13 [label=" e19"];
+}
